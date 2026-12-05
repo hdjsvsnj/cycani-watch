@@ -1,0 +1,57 @@
+name: favs-sync
+# 把 AuvFun 云端收藏同步到 cycani/favs.json（云主机读取）
+on:
+  workflow_dispatch:
+    inputs: {}
+permissions:
+  contents: write
+concurrency:
+  group: favs-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull favorites
+        env:
+          AUVFUN_ACCOUNT: ${{ secrets.AUVFUN_ACCOUNT }}
+          AUVFUN_PASS: ${{ secrets.AUVFUN_PASS }}
+        run: |
+          python - <<'EOS'
+          import json,os,urllib.request,datetime
+          BASE=os.environ.get("AUVFUN_BASE","http://server.z1i.cn")
+          def post(u,o,t=None):
+              r=urllib.request.Request(u,data=json.dumps(o).encode(),method="POST")
+              r.add_header("Content-Type","application/json")
+              if t: r.add_header("Authorization","Bearer "+t)
+              return json.loads(urllib.request.urlopen(r,timeout=25).read().decode())
+          def get(u,t):
+              r=urllib.request.Request(u); r.add_header("Authorization","Bearer "+t)
+              return json.loads(urllib.request.urlopen(r,timeout=25).read().decode())
+          lg=post(BASE+"/auth/login",{"account":os.environ["AUVFUN_ACCOUNT"],"password":os.environ["AUVFUN_PASS"]})
+          tok=lg.get("token")
+          if not tok:
+              raise SystemExit("login failed")
+          fav=get(BASE+"/sync/favorites",tok)
+          items=[]
+          for it in fav.get("items") or []:
+              vid=str(it.get("videoId") or "").strip()
+              name=str(it.get("name") or "").strip()
+              if vid and name:
+                  items.append({"id":vid,"name":name,"pic":str(it.get("pic") or "")})
+          out={"updated":datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),"items":items}
+          json.dump(out,open("cycani/favs.json","w",encoding="utf-8"),ensure_ascii=False,indent=1)
+          print("favs",len(items))
+          for i in items: print(" ",i["id"],i["name"])
+          EOS
+      - name: Commit
+        run: |
+          git config user.name "favs-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add cycani/favs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "favs: sync $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do git push origin HEAD:main && break; git pull --rebase --autostash -q origin main || true; done
+          fi
