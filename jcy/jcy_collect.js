@@ -75,6 +75,11 @@ const mycrypto = {
   },
 };
 
+const RAW = [];
+function grab(url, text) {
+  if (process.env.DBG && String(url).indexOf('/video/') >= 0) RAW.push(String(url) + '\n' + String(text).slice(0, 400));
+  return text;
+}
 const myhttp = {
   request2(url, optJson) {
     const opt = optJson ? JSON.parse(optJson) : {};
@@ -83,14 +88,14 @@ const myhttp = {
     const t = curl(args).toString('utf8');
     const i = t.indexOf('\r\n\r\n');
     const m = /HTTP\/[\d.]+ (\d+)/.exec(i > 0 ? t.slice(0, i) : '');
-    return { status: m ? Number(m[1]) : 0, body: i > 0 ? t.slice(i + 4) : t };
+    return { status: m ? Number(m[1]) : 0, body: grab(url, i > 0 ? t.slice(i + 4) : t) };
   },
   post2(url, b64body, optJson) {
     const opt = optJson ? JSON.parse(optJson) : {};
     const args = ['-X', 'POST', url, '--data-binary', '@-'];
     for (const k of Object.keys(opt.headers || {})) args.push('-H', `${k}: ${opt.headers[k]}`);
     const out = curl(args, Buffer.from(b64body, 'base64'));
-    return { status: 200, body: out.toString('base64') };
+    return { status: 200, body: Buffer.from(grab(url, out.toString('utf8')), 'utf8').toString('base64') };
   },
   post(url, body, optJson) {
     const opt = optJson ? JSON.parse(optJson) : {};
@@ -180,3 +185,4 @@ if (problems.length) fs.writeFileSync(probPath, problems.join('\n'), 'utf8');
 else if (fs.existsSync(probPath)) fs.unlinkSync(probPath);
 process.stderr.write(`collected ${Object.keys(out).length}/${conf.titles.length}\n`);
 if (problems.length) process.stderr.write('problems:\n' + problems.slice(0, 5).join('\n') + '\n');
+if (process.env.DBG) process.stderr.write('RAW:\n' + RAW.slice(0, 4).join('\n---\n') + '\n');
