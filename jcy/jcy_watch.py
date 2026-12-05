@@ -35,7 +35,7 @@ def collect():
                        capture_output=True, timeout=900)
     err = (p.stderr or b"").decode("utf-8", "ignore").strip()
     if err:
-        print("[collect] " + err[-1500:])
+        print("[collect] " + err[-8000:])
     if p.returncode != 0:
         print("[collect] exit=%s stdout=%s" % (p.returncode, (p.stdout or b"").decode("utf-8", "ignore")[-800:]))
     return load(SNAP, {})
