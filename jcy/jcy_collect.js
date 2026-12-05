@@ -111,7 +111,7 @@ const log = (...a) => { if (process.env.VERBOSE) process.stderr.write('[log] ' +
 const store = {};
 const fn = new Function('module', 'exports', 'ext', 'http', 'crypto', 'md5', 'log', 'timestamp',
   'setItem', 'getItem', 'parseJson', 'encodeUri',
-  src + '\n;return {search: search, detail: detail};');
+  src + '\n;return {search: search, detail: detail, dec: jiongPortableDecrypt};');
 const api = fn({ exports: {} }, {}, {}, myhttp, mycrypto, md5hex, log, () => Date.now(),
   (k, v) => { store[k] = v; }, (k) => store[k], (s) => (typeof s === 'string' ? JSON.parse(s) : s), (s) => encodeURIComponent(s));
 
@@ -192,4 +192,5 @@ if (problems.length) fs.writeFileSync(probPath, problems.join('\n'), 'utf8');
 else if (fs.existsSync(probPath)) fs.unlinkSync(probPath);
 process.stderr.write(`collected ${Object.keys(out).length}/${conf.titles.length}\n`);
 if (problems.length) process.stderr.write('problems:\n' + problems.slice(0, 5).join('\n') + '\n');
+if (process.env.DBG && RAW.length) { const txt = RAW[0].split('\n')[1] || ''; try { process.stderr.write('[dbg dec] ' + JSON.stringify(api.dec(txt)).slice(0, 300) + '\n'); } catch (e) { process.stderr.write('[dbg dec] threw ' + e.message + '\n'); } }
 if (process.env.DBG) process.stderr.write('RAW:\n' + RAW.slice(0, 1).join('\n---\n') + '\n');
