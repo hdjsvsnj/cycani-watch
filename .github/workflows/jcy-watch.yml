@@ -50,6 +50,7 @@ jobs:
           SMTP_PASS: ${{ secrets.CYCANI_SMTP_PASS }}
           SMTP_TO: ${{ secrets.CYCANI_MAIL_TO }}
           TEST_MAIL: ${{ github.event.inputs.test_mail || '0' }}
+          DBG: "1"
         run: |
           export MAIL_TO="${SMTP_TO:-$SMTP_USER}"
           python jcy/jcy_watch.py
