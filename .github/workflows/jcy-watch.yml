@@ -39,19 +39,12 @@ jobs:
         run: |
           python jcy/sync_favs.py || echo "云端收藏同步失败，沿用现有清单"
 
-      - name: Net check
-        run: |
-          curl -s -m 12 -o /dev/null -w "list:%{http_code} time:%{time_total}\n" "http://43.145.33.254:27990/app/video/list?channel=1&limit=1" || true
-          node -e "console.log('node', process.version)"
-
       - name: Watch
         env:
           SMTP_USER: ${{ secrets.CYCANI_SMTP_USER }}
           SMTP_PASS: ${{ secrets.CYCANI_SMTP_PASS }}
           SMTP_TO: ${{ secrets.CYCANI_MAIL_TO }}
           TEST_MAIL: ${{ github.event.inputs.test_mail || '0' }}
-          DBG: "1"
-          VERBOSE: "1"
         run: |
           export MAIL_TO="${SMTP_TO:-$SMTP_USER}"
           python jcy/jcy_watch.py
