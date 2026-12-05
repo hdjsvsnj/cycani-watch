@@ -1,0 +1,45 @@
+name: probe-fav
+on:
+  workflow_dispatch:
+    inputs: {}
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: probe
+        env:
+          AUVFUN_ACCOUNT: ${{ secrets.AUVFUN_ACCOUNT }}
+          AUVFUN_PASS: ${{ secrets.AUVFUN_PASS }}
+        run: |
+          python - <<'EOS'
+          import json,os,urllib.request
+          from collections import Counter
+          BASE="http://server.z1i.cn"
+          def post(u,o,t=None):
+              r=urllib.request.Request(u,data=json.dumps(o).encode(),method="POST")
+              r.add_header("Content-Type","application/json")
+              if t: r.add_header("Authorization","Bearer "+t)
+              return json.loads(urllib.request.urlopen(r,timeout=25).read().decode())
+          def get(u,t):
+              r=urllib.request.Request(u); r.add_header("Authorization","Bearer "+t)
+              return json.loads(urllib.request.urlopen(r,timeout=25).read().decode())
+          lg=post(BASE+"/auth/login",{"account":os.environ["AUVFUN_ACCOUNT"],"password":os.environ["AUVFUN_PASS"]})
+          tok=lg.get("token")
+          print("login", "ok" if tok else "fail")
+          if not tok: print(json.dumps(lg,ensure_ascii=False)[:300]); raise SystemExit(0)
+          fav=get(BASE+"/sync/favorites",tok)
+          items=fav.get("items") or []
+          print("TOTAL",len(items))
+          print("KEYS",json.dumps(list(fav.keys()),ensure_ascii=False))
+          print("SRC",json.dumps(dict(Counter(str(i.get("sourceKey")) for i in items)),ensure_ascii=False))
+          print("FIELDS",json.dumps(sorted(set(k for i in items for k in i.keys())),ensure_ascii=False))
+          for it in items:
+              print("ITEM", json.dumps({k:it.get(k) for k in ("sourceKey","name","author","remarks","total","lastChapter","chapter","episode","img","cover","url","bookId","id")},ensure_ascii=False)[:300])
+          EOS
