@@ -28,6 +28,13 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Sync favorites from AuvFun
+        env:
+          AUVFUN_ACCOUNT: ${{ secrets.AUVFUN_ACCOUNT }}
+          AUVFUN_PASS: ${{ secrets.AUVFUN_PASS }}
+        run: |
+          python ghg/sync_favs.py || echo "云端收藏同步失败，沿用现有清单"
+
       - name: Sync favorites
         run: |
           if [ -f ghg/lanerc_favorites.xml ]; then
