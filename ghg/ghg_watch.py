@@ -1,5 +1,6 @@
 import json, os, subprocess, sys, smtplib, ssl
 from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 from email.header import Header
 from email.utils import formataddr
 
@@ -88,7 +89,46 @@ def main():
     subject = "动漫共和国源更新提醒（%d 部）" % len(changed) if changed else "动漫共和国源当前状态"
     body = "动漫共和国（ghg / Auv4K3）监控\n\n" + "\n".join(rows) + probs
 
-    msg = MIMEText(body, "plain", "utf-8")
+    # 带封面的 HTML 版本
+    cards = []
+    for item in (changed or [(t, None, c) for t, c in snap.items()]):
+        title, old, cur = item
+        pic = str(cur.get("pic") or "").strip()
+        if old:
+            head = "第 %s 集" % cur.get("episodes")
+            sub = "%s 集 → %s 集" % (old.get("episodes"), cur.get("episodes"))
+        else:
+            head = "第 %s 集" % cur.get("episodes")
+            sub = "当前状态"
+        remark = str(cur.get("remarks") or "")
+        img = ('<img src="%s" width="96" style="width:96px;border-radius:8px;display:block" alt="">' % pic) if pic else ""
+        cards.append(
+            '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%%;max-width:560px;'
+            'margin:0 0 14px 0;border:1px solid #ececf0;border-radius:12px;background:#ffffff">'
+            '<tr><td style="width:96px;padding:12px;vertical-align:top">%s</td>'
+            '<td style="padding:12px 14px 12px 0;vertical-align:top;font-family:-apple-system,BlinkMacSystemFont,'
+            '\'PingFang SC\',\'Microsoft YaHei\',sans-serif">'
+            '<div style="font-size:15px;font-weight:600;color:#1a1a1a;line-height:1.4">%s</div>'
+            '<div style="font-size:13px;color:#ff5a3c;margin-top:4px">%s</div>'
+            '<div style="font-size:12px;color:#8a8a8f;margin-top:4px">%s</div>'
+            '</td></tr></table>' % (img, title, sub, remark))
+
+    html = (
+        '<div style="background:#f6f6f8;padding:20px 16px;font-family:-apple-system,BlinkMacSystemFont,'
+        '\'PingFang SC\',\'Microsoft YaHei\',sans-serif">'
+        '<div style="max-width:560px;margin:0 auto 14px auto">'
+        '<div style="font-size:13px;color:#8a8a8f">动漫共和国 · Auv4K3 更新监控</div>'
+        '<div style="font-size:19px;font-weight:700;color:#1a1a1a;margin-top:2px">%s</div>'
+        '</div>%s'
+        '<div style="max-width:560px;margin:0 auto;font-size:11px;color:#a0a0a5">监控时间 %s</div>'
+        '</div>'
+    ) % ("有 %d 部更新" % len(changed) if changed else "当前状态",
+         "".join(cards),
+         __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M"))
+
+    msg = MIMEMultipart("alternative")
+    msg.attach(MIMEText(body, "plain", "utf-8"))
+    msg.attach(MIMEText(html, "html", "utf-8"))
     msg["Subject"] = Header(subject, "utf-8")
     msg["From"] = formataddr(("番剧监控", SMTP_USER))
     msg["To"] = MAIL_TO
