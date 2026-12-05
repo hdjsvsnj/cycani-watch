@@ -147,6 +147,13 @@ for (const title of conf.titles) {
       if (cards.length) break;
     } catch (e) { lastErr = e.message; }
   }
+  if (process.env.DBG) {
+    try {
+      const raw = api.search(queries(title)[0], 1);
+      process.stderr.write('[dbg search] type=' + typeof raw + ' len=' + String(raw === null ? 'null' : raw).length +
+        ' head=' + String(raw).slice(0, 160) + '\n');
+    } catch (e) { process.stderr.write('[dbg search] threw ' + e.message + '\n'); }
+  }
   if (!cards.length) { problems.push(`${title}: 无搜索结果${lastErr ? '（' + lastErr + '）' : ''}`); continue; }
   const wantSeason = /(第[一二三四五六七八九十0-9]+[季期]|Season\s*\d+|S\d+)/i.exec(title);
   if (wantSeason) {
