@@ -1048,7 +1048,8 @@ function jiongSelectPlayAddr(items) {
         }
         if (picked) return picked.item;
     }
-    return list[0].item;
+    // 没有 <= 上限的档位时才退回最高档（例如只有 4K 的片源）
+    return list[list.length - 1].item;
 }
 
 function jiongMediaHeaders(entry, extra) {
