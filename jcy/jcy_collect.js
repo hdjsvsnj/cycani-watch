@@ -10,6 +10,34 @@ function curl(args, input) {
   catch (e) { return Buffer.alloc(0); }
 }
 
+function rsaPkcs1Decrypt(input, keyPem) {
+  const key = crypto.createPrivateKey(keyPem);
+  const jwk = key.export({ format: 'jwk' });
+  const b64u = (s) => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+  const n = BigInt('0x' + b64u(jwk.n).toString('hex'));
+  const d = BigInt('0x' + b64u(jwk.d).toString('hex'));
+  const k = (n.toString(2).length + 7) >> 3;
+  const c = BigInt('0x' + (input.toString('hex') || '0'));
+  const modpow = (base, exp, mod) => {
+    let r = 1n, b = base % mod;
+    while (exp > 0n) {
+      if (exp & 1n) r = (r * b) % mod;
+      b = (b * b) % mod;
+      exp >>= 1n;
+    }
+    return r;
+  };
+  let m = modpow(c, d, n).toString(16);
+  if (m.length % 2) m = '0' + m;
+  let buf = Buffer.from(m, 'hex');
+  if (buf.length < k) buf = Buffer.concat([Buffer.alloc(k - buf.length), buf]);
+  if (buf[0] !== 0x00 || buf[1] !== 0x02) throw new Error('bad RSA PKCS1 block');
+  let i = 2;
+  while (i < buf.length && buf[i] !== 0x00) i++;
+  if (i >= buf.length) throw new Error('bad RSA PKCS1 padding');
+  return buf.slice(i + 1);
+}
+
 function aesEngine() {
   const aes = {};
   function opt(o) { return typeof o === 'string' ? JSON.parse(o) : (o || {}); }
@@ -69,17 +97,17 @@ const mycrypto = {
     decrypt(data, keyPem, optJson) {
       const o = typeof optJson === 'string' ? JSON.parse(optJson) : (optJson || {});
       const input = o.input === 'hex' ? Buffer.from(String(data), 'hex') : Buffer.from(String(data), 'base64');
-      const r = crypto.privateDecrypt({ key: String(keyPem), padding: crypto.constants.RSA_PKCS1_PADDING }, input);
+      let r;
+      try {
+        r = crypto.privateDecrypt({ key: String(keyPem), padding: crypto.constants.RSA_PKCS1_PADDING }, input);
+      } catch (e) {
+        r = rsaPkcs1Decrypt(input, String(keyPem));
+      }
       return o.output === 'hex' ? r.toString('hex') : r.toString('utf8');
     },
   },
 };
 
-const RAW = [];
-function grab(url, text) {
-  if (process.env.DBG && String(url).indexOf('/video/') >= 0) RAW.push(String(url) + '\n' + String(text).slice(0, 3000));
-  return text;
-}
 const myhttp = {
   request2(url, optJson) {
     const opt = optJson ? JSON.parse(optJson) : {};
@@ -88,14 +116,14 @@ const myhttp = {
     const t = curl(args).toString('utf8');
     const i = t.indexOf('\r\n\r\n');
     const m = /HTTP\/[\d.]+ (\d+)/.exec(i > 0 ? t.slice(0, i) : '');
-    return { status: m ? Number(m[1]) : 0, body: grab(url, i > 0 ? t.slice(i + 4) : t) };
+    return { status: m ? Number(m[1]) : 0, body: i > 0 ? t.slice(i + 4) : t };
   },
   post2(url, b64body, optJson) {
     const opt = optJson ? JSON.parse(optJson) : {};
     const args = ['-X', 'POST', url, '--data-binary', '@-'];
     for (const k of Object.keys(opt.headers || {})) args.push('-H', `${k}: ${opt.headers[k]}`);
     const out = curl(args, Buffer.from(b64body, 'base64'));
-    return { status: 200, body: Buffer.from(grab(url, out.toString('utf8')), 'utf8').toString('base64') };
+    return { status: 200, body: Buffer.from(out.toString('utf8'), 'utf8').toString('base64') };
   },
   post(url, body, optJson) {
     const opt = optJson ? JSON.parse(optJson) : {};
@@ -147,13 +175,6 @@ for (const title of conf.titles) {
       if (cards.length) break;
     } catch (e) { lastErr = e.message; }
   }
-  if (process.env.DBG) {
-    try {
-      const raw = api.search(queries(title)[0], 1);
-      process.stderr.write('[dbg search] type=' + typeof raw + ' len=' + String(raw === null ? 'null' : raw).length +
-        ' head=' + String(raw).slice(0, 160) + '\n');
-    } catch (e) { process.stderr.write('[dbg search] threw ' + e.message + '\n'); }
-  }
   if (!cards.length) { problems.push(`${title}: 无搜索结果${lastErr ? '（' + lastErr + '）' : ''}`); continue; }
   const wantSeason = /(第[一二三四五六七八九十0-9]+[季期]|Season\s*\d+|S\d+)/i.exec(title);
   if (wantSeason) {
@@ -192,5 +213,3 @@ if (problems.length) fs.writeFileSync(probPath, problems.join('\n'), 'utf8');
 else if (fs.existsSync(probPath)) fs.unlinkSync(probPath);
 process.stderr.write(`collected ${Object.keys(out).length}/${conf.titles.length}\n`);
 if (problems.length) process.stderr.write('problems:\n' + problems.slice(0, 5).join('\n') + '\n');
-if (process.env.DBG && RAW.length) { const txt = RAW[0].split('\n')[1] || ''; try { process.stderr.write('[dbg dec] ' + JSON.stringify(api.dec(txt)).slice(0, 300) + '\n'); } catch (e) { process.stderr.write('[dbg dec] threw ' + e.message + '\n'); } }
-if (process.env.DBG) process.stderr.write('RAW:\n' + RAW.slice(0, 1).join('\n---\n') + '\n');
