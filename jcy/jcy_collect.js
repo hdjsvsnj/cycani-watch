@@ -77,7 +77,7 @@ const mycrypto = {
 
 const RAW = [];
 function grab(url, text) {
-  if (process.env.DBG && String(url).indexOf('/video/') >= 0) RAW.push(String(url) + '\n' + String(text).slice(0, 400));
+  if (process.env.DBG && String(url).indexOf('/video/') >= 0) RAW.push(String(url) + '\n' + String(text).slice(0, 3000));
   return text;
 }
 const myhttp = {
@@ -185,4 +185,4 @@ if (problems.length) fs.writeFileSync(probPath, problems.join('\n'), 'utf8');
 else if (fs.existsSync(probPath)) fs.unlinkSync(probPath);
 process.stderr.write(`collected ${Object.keys(out).length}/${conf.titles.length}\n`);
 if (problems.length) process.stderr.write('problems:\n' + problems.slice(0, 5).join('\n') + '\n');
-if (process.env.DBG) process.stderr.write('RAW:\n' + RAW.slice(0, 4).join('\n---\n') + '\n');
+if (process.env.DBG) process.stderr.write('RAW:\n' + RAW.slice(0, 1).join('\n---\n') + '\n');
