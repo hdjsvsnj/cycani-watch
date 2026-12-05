@@ -2,6 +2,9 @@ name: jcy-watch
 # cron refresh 2026-12-05T21:50+08:00
 
 on:
+  push:
+    paths:
+      - anich/state.json
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
