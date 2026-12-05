@@ -76,7 +76,7 @@ for (const title of conf.titles) {
   if (!d) continue;
   const eps = d.episodes || [];
   out[title] = {
-    id: d.id, name: d.name, remarks: d.remarks || '',
+    id: d.id, name: d.name, remarks: d.remarks || '', pic: d.pic || '',
     episodes: eps.length,
     last: eps.length ? eps[eps.length - 1].name : '',
   };
