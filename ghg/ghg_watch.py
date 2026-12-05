@@ -40,6 +40,17 @@ def main():
         print("缺少 SMTP_USER / SMTP_PASS 环境变量")
         return 2
 
+    if os.environ.get("TEST_MAIL") == "1":
+        msg = MIMEText("ghg 云端监控链路测试：SMTP 正常，能发信。", "plain", "utf-8")
+        msg["Subject"] = Header("【测试】ghg 云端监控", "utf-8")
+        msg["From"] = formataddr(("番剧监控", SMTP_USER))
+        msg["To"] = MAIL_TO
+        with smtplib.SMTP_SSL("smtp.qq.com", 465, context=ssl.create_default_context(), timeout=40) as s:
+            s.login(SMTP_USER, SMTP_PASS)
+            s.sendmail(SMTP_USER, [MAIL_TO], msg.as_string())
+        print("测试邮件已发送")
+        return 0
+
     snap = collect()
     if not snap:
         print("采集失败：没有拿到任何数据")
