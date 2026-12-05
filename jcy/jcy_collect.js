@@ -179,3 +179,4 @@ const probPath = path.join(dir, 'jcy_problems.txt');
 if (problems.length) fs.writeFileSync(probPath, problems.join('\n'), 'utf8');
 else if (fs.existsSync(probPath)) fs.unlinkSync(probPath);
 process.stderr.write(`collected ${Object.keys(out).length}/${conf.titles.length}\n`);
+if (problems.length) process.stderr.write('problems:\n' + problems.slice(0, 5).join('\n') + '\n');
