@@ -99,6 +99,8 @@ def main():
     for item in (changed or [(t, None, c) for t, c in snap.items()]):
         title, old, cur = item
         pic = str(cur.get("pic") or "").strip()
+        if pic.startswith("http://"):
+            pic = "https://" + pic[7:]
         if old:
             sub = "%s 集 → %s 集" % (old.get("episodes"), cur.get("episodes"))
         else:
