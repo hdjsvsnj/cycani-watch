@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      test_mail:
+        description: "发一封测试邮件（1 = 发）"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -31,9 +36,10 @@ jobs:
 
       - name: Watch
         env:
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-          SMTP_TO: ${{ secrets.SMTP_TO }}
+          SMTP_USER: ${{ secrets.CYCANI_SMTP_USER }}
+          SMTP_PASS: ${{ secrets.CYCANI_SMTP_PASS }}
+          SMTP_TO: ${{ secrets.CYCANI_MAIL_TO }}
+          TEST_MAIL: ${{ github.event.inputs.test_mail || '0' }}
         run: |
           export MAIL_TO="${SMTP_TO:-$SMTP_USER}"
           python ghg/ghg_watch.py
