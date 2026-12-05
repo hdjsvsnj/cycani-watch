@@ -51,6 +51,7 @@ jobs:
           SMTP_TO: ${{ secrets.CYCANI_MAIL_TO }}
           TEST_MAIL: ${{ github.event.inputs.test_mail || '0' }}
           DBG: "1"
+          VERBOSE: "1"
         run: |
           export MAIL_TO="${SMTP_TO:-$SMTP_USER}"
           python jcy/jcy_watch.py
@@ -64,3 +65,4 @@ jobs:
             git commit -m "state: $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
+
