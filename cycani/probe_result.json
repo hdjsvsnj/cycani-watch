@@ -1,0 +1,53 @@
+{
+ "login_status": 200,
+ "login_body": "{\"ok\":true,\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3Y2ZkYTJiMS02OTc2LTQyNWYtYWQ2Yi0yOGI1MDVhMWMxZjUiLCJyb2xlIjoidXNlciIsInVzZXJuYW1lIjoiMjIyNDY2OTE3MkBxcS5jb20iLCJkaWQiOiIiLCJleHAiOjE3OTkyNDc5MDh9.byhrFCG7yNZ-CbO6vynWW9wNtdDb7TTnh_yTy4Y6LGo\",\"expiresAt\":1799247908000,\"user\":{\"id\":\"7cfda2b1-6976-425f-ad6b-28b505a1c1f5\",\"level\":3,\"exp\":64,\"levelStart\":60,\"levelNext\":105,\"username\":\"",
+ "has_token": true,
+ "fav_status": 200,
+ "fav_raw": {
+  "ok": true,
+  "items": [
+   {
+    "videoId": "3929",
+    "name": "FX战士久留美",
+    "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/d3/99/622288_nmbC3.jpg",
+    "sourceKey": "user_565bd593",
+    "folderIds": [],
+    "updatedAt": 1796551210673
+   },
+   {
+    "videoId": "3943",
+    "name": "学生会也有洞！",
+    "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/17/c7/554779_oPitO.jpg",
+    "sourceKey": "user_565bd593",
+    "folderIds": [],
+    "updatedAt": 1796551202169
+   },
+   {
+    "videoId": "3944",
+    "name": "某暗部的少女共栖",
+    "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/1c/9b/537738_6rr67.jpg",
+    "sourceKey": "user_565bd593",
+    "folderIds": [],
+    "updatedAt": 1796551192757
+   },
+   {
+    "videoId": "3948",
+    "name": "转生就是剑 第二季",
+    "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/ee/ed/412008_2PmNb.jpg",
+    "sourceKey": "user_565bd593",
+    "folderIds": [],
+    "updatedAt": 1796551167025
+   },
+   {
+    "videoId": "537332",
+    "name": "魔法少女育成计划restart",
+    "pic": "https://p0.meituan.net/imgupload/312af402a2d82598b453e1b72fb9b6c771770.jpg",
+    "sourceKey": "gugu",
+    "folderIds": [],
+    "updatedAt": 1796547864982
+   }
+  ],
+  "folders": [],
+  "serverTime": 1796655909084
+ }
+}
