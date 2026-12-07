@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-07T14:36:39Z",
+ "updated": "2026-12-07T20:39:22Z",
  "items": [
+  {
+   "id": "3945",
+   "name": "魔法少女育成计划 restart",
+   "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/52/fe/418229_gcFij.jpg"
+  },
   {
    "id": "3929",
    "name": "FX战士久留美",
@@ -20,11 +25,6 @@
    "id": "3948",
    "name": "转生就是剑 第二季",
    "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/ee/ed/412008_2PmNb.jpg"
-  },
-  {
-   "id": "537332",
-   "name": "魔法少女育成计划restart",
-   "pic": "https://p0.meituan.net/imgupload/312af402a2d82598b453e1b72fb9b6c771770.jpg"
   }
  ]
 }
