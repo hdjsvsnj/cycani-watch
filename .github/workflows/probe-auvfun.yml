@@ -1,0 +1,67 @@
+name: probe-auvfun
+on:
+  workflow_dispatch:
+    inputs: {}
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        env:
+          AUVFUN_ACCOUNT: ${{ secrets.AUVFUN_ACCOUNT }}
+          AUVFUN_PASS: ${{ secrets.AUVFUN_PASS }}
+        run: |
+          python - <<'EOS'
+          import json,os,urllib.request,urllib.error
+          BASE=os.environ.get("AUVFUN_BASE","http://server.z1i.cn")
+          def call(m,u,o=None,t=None):
+              d=json.dumps(o).encode() if o is not None else None
+              r=urllib.request.Request(u,data=d,method=m)
+              if d: r.add_header("Content-Type","application/json")
+              if t: r.add_header("Authorization","Bearer "+t)
+              try:
+                  with urllib.request.urlopen(r,timeout=25) as x:
+                      body=x.read().decode("utf-8","ignore")
+                      return x.status, body
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8","ignore")[:200]
+              except Exception as e:
+                  return -1, repr(e)[:120]
+          st,body=call("POST",BASE+"/auth/login",{"account":os.environ["AUVFUN_ACCOUNT"],"password":os.environ["AUVFUN_PASS"]})
+          tok=json.loads(body).get("token")
+          res={"login":st,"has_token":bool(tok),"fav_raw":None,"probe":{}}
+          st,fb=call("GET",BASE+"/sync/favorites",t=tok)
+          res["fav_status"]=st
+          try:
+              fj=json.loads(fb)
+              res["fav_raw"]=fj
+          except Exception:
+              res["fav_raw"]=fb[:1000]
+          items=(json.loads(fb).get("items") or []) if st==200 else []
+          target=[i for i in items if "魔法少女" in str(i.get("name"))] or items[:1]
+          ids=[str(i.get("videoId")) for i in target]+["3929"]
+          paths=["/sync/video/{ID}","/sync/videos/{ID}","/sync/video/detail?id={ID}","/sync/videoDetail?id={ID}",
+                 "/sync/detail/{ID}","/sync/episodes/{ID}","/sync/video/{ID}/episodes","/sync/play/{ID}",
+                 "/sync/parser?id={ID}","/sync/video/info?id={ID}","/video/{ID}","/videos/{ID}",
+                 "/video/detail/{ID}","/video/info/{ID}","/video/play/{ID}","/api/video/{ID}"]
+          for iid in ids:
+              for p in paths:
+                  u=BASE+p.replace("{ID}",iid)
+                  s,b=call("GET",u,t=tok)
+                  key=iid+" "+p
+                  res["probe"][key]={"status":s,"body":b[:300]}
+          out=json.dumps(res,ensure_ascii=False,indent=1)
+          open("cycani/probe_result.json","w",encoding="utf-8").write(out)
+          print(out[:2000])
+          EOS
+      - name: Commit
+        run: |
+          git config user.name "probe"
+          git config user.email "actions@users.noreply.github.com"
+          git add cycani/probe_result.json
+          git commit -m "probe: auvfun api" || true
+          for i in 1 2 3; do git push origin HEAD:main && break; git pull --rebase --autostash -q origin main || true; done
