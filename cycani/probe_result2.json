@@ -1,0 +1,74 @@
+{
+ "/sync/sources": {
+  "s": 404,
+  "b": "Endpoint GET /sync/sources not found"
+ },
+ "/sync/source/list": {
+  "s": 404,
+  "b": "Endpoint GET /sync/source/list not found"
+ },
+ "/sync/plugins": {
+  "s": 404,
+  "b": "Endpoint GET /sync/plugins not found"
+ },
+ "/sync/plugin/list": {
+  "s": 404,
+  "b": "Endpoint GET /sync/plugin/list not found"
+ },
+ "/sync/config": {
+  "s": 404,
+  "b": "Endpoint GET /sync/config not found"
+ },
+ "/sync/search?keyword=魔法少女": {
+  "s": -1,
+  "b": "UnicodeEncodeError('ascii', 'GET /sync/search?keyword=魔法少女 HTTP/1.1', 25, 29, 'ordinal not in range(128)')"
+ },
+ "/sync/video?videoId=537332&sourceKey=gugu": {
+  "s": 404,
+  "b": "Endpoint GET /sync/video not found"
+ },
+ "/sync/video?videoId=3929&sourceKey=user_565bd593": {
+  "s": 404,
+  "b": "Endpoint GET /sync/video not found"
+ },
+ "/sync/detail?videoId=537332&sourceKey=gugu": {
+  "s": 404,
+  "b": "Endpoint GET /sync/detail not found"
+ },
+ "/sync/episodes?videoId=537332&sourceKey=gugu": {
+  "s": 404,
+  "b": "Endpoint GET /sync/episodes not found"
+ },
+ "/sync/play?videoId=537332&sourceKey=gugu": {
+  "s": 404,
+  "b": "Endpoint GET /sync/play not found"
+ },
+ "/sync/video/537332?sourceKey=gugu": {
+  "s": 404,
+  "b": "Endpoint GET /sync/video/537332 not found"
+ },
+ "/sync/video/gugu/537332": {
+  "s": 404,
+  "b": "Endpoint GET /sync/video/gugu/537332 not found"
+ },
+ "/videos/537332?sourceKey=gugu": {
+  "s": 404,
+  "b": "Endpoint GET /videos/537332 not found"
+ },
+ "/video/537332?sourceKey=gugu": {
+  "s": 404,
+  "b": "Endpoint GET /video/537332 not found"
+ },
+ "/sync/favorites?page=1&pageSize=50": {
+  "s": 200,
+  "b": "{\"ok\":true,\"items\":[{\"videoId\":\"3929\",\"name\":\"FX战士久留美\",\"pic\":\"https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/d3/99/622288_nmbC3.jpg\",\"sourceKey\":\"user_565bd593\",\"folderIds\":[],\"updatedAt\":1796551210673},{\"videoId\":\"3943\",\"name\":\"学生会也有洞！\",\"pic\":\"https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/17/c7/554779_oPitO.jpg\",\"sourceKey\":\"user_565bd593\",\"folderIds"
+ },
+ "/user/profile": {
+  "s": 404,
+  "b": "Endpoint GET /user/profile not found"
+ },
+ "/api/v1/sources": {
+  "s": 404,
+  "b": "Endpoint GET /api/v1/sources not found"
+ }
+}
