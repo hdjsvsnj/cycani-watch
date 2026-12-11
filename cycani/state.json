@@ -1,5 +1,17 @@
 {
   "videos": {
+    "3945": {
+      "title": "魔法少女育成计划 restart",
+      "ep": 10,
+      "remarks": "10|周六25:35后",
+      "cover": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/52/fe/418229_gcFij.jpg"
+    },
+    "3929": {
+      "title": "FX战士久留美",
+      "ep": 11,
+      "remarks": "11|周四20:35后",
+      "cover": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/d3/99/622288_nmbC3.jpg"
+    },
     "3943": {
       "title": "学生会也有洞！",
       "ep": 9,
@@ -19,5 +31,5 @@
       "cover": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/ee/ed/412008_2PmNb.jpg"
     }
   },
-  "last_run": "2026-12-11T16:03:58"
+  "last_run": "2026-12-11T16:09:03"
 }
