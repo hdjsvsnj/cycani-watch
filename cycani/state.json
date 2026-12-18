@@ -1,5 +1,17 @@
 {
   "videos": {
+    "3943": {
+      "title": "学生会也有洞！",
+      "ep": 10,
+      "remarks": "10|周六25:20后",
+      "cover": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/17/c7/554779_oPitO.jpg"
+    },
+    "3944": {
+      "title": "某暗部的少女共栖",
+      "ep": 10,
+      "remarks": "10|周五23:35后",
+      "cover": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/1c/9b/537738_6rr67.jpg"
+    },
     "3929": {
       "title": "FX战士久留美",
       "ep": 12,
@@ -11,7 +23,22 @@
       "ep": 12,
       "remarks": "12|周三23:35后",
       "cover": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/ee/ed/412008_2PmNb.jpg"
+    },
+    "3945": {
+      "title": "魔法少女育成计划 restart",
+      "ep": 11,
+      "remarks": "11|周六25:35后",
+      "cover": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/52/fe/418229_gcFij.jpg"
+    },
+    "_last_mail": {
+      "time": "2026-12-18T23:36:55",
+      "events": [
+        "某暗部的少女共栖@次元城 10",
+        "某暗部的少女共栖@次元城 10"
+      ],
+      "ok": true,
+      "error": ""
     }
   },
-  "last_run": ""
+  "last_run": "2026-12-19T01:46:55"
 }
