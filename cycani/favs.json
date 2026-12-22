@@ -1,6 +1,11 @@
 {
- "updated": "2026-12-22T07:26:42Z",
+ "updated": "2026-12-22T14:15:30Z",
  "items": [
+  {
+   "id": "3929",
+   "name": "FX战士久留美",
+   "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/d3/99/622288_nmbC3.jpg"
+  },
   {
    "id": "3943",
    "name": "学生会也有洞！",
@@ -12,44 +17,14 @@
    "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/1c/9b/537738_6rr67.jpg"
   },
   {
-   "id": "3929",
-   "name": "FX战士久留美",
-   "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/d3/99/622288_nmbC3.jpg"
-  },
-  {
-   "id": "3948",
-   "name": "转生就是剑 第二季",
-   "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/ee/ed/412008_2PmNb.jpg"
-  },
-  {
    "id": "3945",
    "name": "魔法少女育成计划 restart",
    "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/52/fe/418229_gcFij.jpg"
   },
   {
-   "id": "362548032721436672",
-   "name": "FX战士久留美",
-   "pic": "https://p0.meituan.net/imgupload/249548fb3f61ac77bb8deab55dcfffc150705.jpg"
-  },
-  {
-   "id": "363654533950500865",
-   "name": "转生成为魔剑了 第二季",
-   "pic": "https://p0.meituan.net/imgupload/85b7c01516a6a472ca780560a961e8e348344.jpg"
-  },
-  {
-   "id": "364807105447276544",
-   "name": "学生会也有洞！",
-   "pic": "https://p0.meituan.net/imgupload/cdfff28af88ee86c52dd2d65a31a734058341.jpg"
-  },
-  {
-   "id": "364997548358959104",
-   "name": "某暗部的少女共栖",
-   "pic": "https://p0.meituan.net/imgupload/e3f50453ee0350544c26c6e064367edd36127.jpg"
-  },
-  {
-   "id": "365461488385912832",
-   "name": "魔法少女育成计划 restart",
-   "pic": "https://p0.meituan.net/imgupload/312af402a2d82598b453e1b72fb9b6c771770.jpg"
+   "id": "3948",
+   "name": "转生就是剑 第二季",
+   "pic": "https://gimg1.baidu.com/gimg/app=2001&src=img1.cycapp.org/pic/cover/l/ee/ed/412008_2PmNb.jpg"
   }
  ]
 }
